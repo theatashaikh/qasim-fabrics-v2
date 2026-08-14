@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qasim Fabrics - Billing System</title>
+    <link rel="stylesheet" href="./styles/index.css">
+</head>
+<body>
+    <div class="app-window">
+        <!-- Title Bar - Simplified -->
+        <div class="title-bar">
+            <h1 class="window-title">Qasim Fabrics - Billing System</h1>
+        </div>
+        
+        <!-- App Content -->
+        <div class="app-content">
+            <div class="logo-container">
+                <img src="qasim-fabrics-logo.png" alt="Qasim Fabrics Logo" style="width: 100px; height: auto; margin-bottom: 15px;">
+                <h1 class="app-logo">QASIM FABRICS</h1>
+                <h2 class="app-subtitle">MFG. OF: SILK & ART SILK, COTTON FABRICS</h2>
+            </div>
+            
+            <div class="welcome-text">
+                <p>This application helps you create and manage delivery challans and invoices for your fabric business with ease. Select one of the options below to get started:</p>
+            </div>
+            
+            <div class="main-menu">
+                <a href="challanform.html" class="menu-item">
+                    <div class="menu-icon icon-challan">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <line x1="10" y1="9" x2="8" y2="9"></line>
+                        </svg>
+                    </div>
+                    <span class="menu-label">Create Challan</span>
+                </a>
+                
+                <a href="billform.html" class="menu-item">
+                    <div class="menu-icon icon-bill">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2196F3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12" y2="18"></line>
+                            <line x1="8" y1="6" x2="16" y2="6"></line>
+                            <line x1="8" y1="10" x2="16" y2="10"></line>
+                            <line x1="8" y1="14" x2="16" y2="14"></line>
+                        </svg>
+                    </div>
+                    <span class="menu-label">Create Bill</span>
+                </a>
+                
+                <a href="add-party.html" class="menu-item">
+                    <div class="menu-icon icon-party">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#9C27B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <span class="menu-label">Manage Parties</span>
+                </a>
+                
+                <a href="add-quality.html" class="menu-item">
+                    <div class="menu-icon icon-quality">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FF9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="9 12 11 14 15 10"></polyline>
+                        </svg>
+                    </div>
+                    <span class="menu-label">Manage Qualities</span>
+                </a>
+                
+                <a href="add-delivery-partner.html" class="menu-item">
+                    <div class="menu-icon icon-delivery">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#E91E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="3" width="15" height="13"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                    </div>
+                    <span class="menu-label">Manage Delivery</span>
+                </a>
+            </div>
+
+            <hr />
+
+            <br />
+
+            <div class="backup-panel">
+                <div class="backup-copy">
+                    <h2>Data Backup</h2>
+                    <p>Export saved data into one file, then import it later to restore parties, qualities, delivery partners, bills, and drafts.</p>
+                </div>
+
+                <div class="backup-actions">
+                    <button type="button" id="exportDataBtn" class="backup-btn export-btn">Export Data</button>
+                    <button type="button" id="importDataBtn" class="backup-btn import-btn">Import Data</button>
+                    <input type="file" id="importDataInput" accept="application/json,.json" hidden>
+                </div>
+            </div>
+        </div>
+
+        <center>
+            <small style="color: #888;"><b>Developed by ITKhidma</b></small>
+            <br>
+            <br>
+        </center>
+        
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span>GST NO.: 27ATFPS7870L1ZU</span>
+            <span>Ready</span>
+        </div>
+    </div>
+
+    <script src="./scripts/index.js"></script>
+</body>
+</html>

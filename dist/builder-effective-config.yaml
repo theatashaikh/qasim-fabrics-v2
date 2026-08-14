@@ -1,0 +1,20 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.qasimfabrics.challan
+productName: Qasim Fabrics Challan System
+win:
+  target:
+    - nsis
+    - portable
+  icon: qasim-fabrics-logo.ico
+files:
+  - filter:
+      - '**/*'
+      - '!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}'
+      - '!node_modules/*/{test,__tests__,tests,powered-test,example,examples}'
+      - '!node_modules/*.d.ts'
+      - '!node_modules/.bin'
+      - '!dist'
+      - '!build'
+electronVersion: 35.1.2

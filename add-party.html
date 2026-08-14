@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Parties</title>
+    <link rel="stylesheet" href="./styles/add-party.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <div class="title-bar">
+        <div class="nav-links">
+            <a href="index.html" class="back-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width: 16px; height: 16px; fill: white;">
+                    <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/>
+                </svg>
+            </a>
+        </div>
+        <h1 class="window-title">Manage Parties</h1>
+    </div>
+
+    <div class="container">
+        <h2>Add/Edit Party</h2>
+        <form id="partyForm">
+            <input type="hidden" id="editIndex" value="-1">
+            
+            <label for="buyerName">Buyer Name*</label>
+            <input type="text" id="buyerName" name="buyerName" required>
+            
+            <label for="buyerGST">Buyer GST Number*</label>
+            <input type="text" id="buyerGST" name="buyerGST" pattern="[0-9A-Z]{15}" title="GST should be 15 characters alphanumeric" required>
+            
+            <label for="buyerAddress">Buyer Address*</label>
+            <textarea id="buyerAddress" name="buyerAddress" required></textarea>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="buyerState">State*</label>
+                    <select id="buyerState" name="buyerState" required>
+                        <option value="">Select State</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="buyerStateCode">State Code*</label>
+                    <input type="number" id="buyerStateCode" name="buyerStateCode" min="1" max="99" required>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit" id="saveBtn">Save Party</button>
+                <button type="button" id="clearBtn">Clear Form</button>
+            </div>
+        </form>
+        <div class="search-bar">
+            <!-- <label for="partySearch">Search Parties (Name or GST)</label> -->
+            <input type="search" id="partySearch" placeholder="Search by name or GST...">
+            <!-- <button type="button" id="clearSearchBtn">Clear</button> -->
+        </div>
+
+        <h2>Party List</h2>
+        <table id="partyTable">
+            <thead>
+                <tr>
+                    <th>Buyer Name</th>
+                    <th>GST Number</th>
+                    <th>Address</th>
+                    <th>State</th>
+                    <th>State Code</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Party list will be dynamically populated here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Deletion</h3>
+            <p id="confirmationMessage"></p>
+            <div class="modal-buttons">
+                <button id="cancelDeleteBtn" class="cancel-btn">Cancel</button>
+                <button id="confirmDeleteBtn" class="delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./scripts/add-party.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Qualities</title>
+    <link rel="stylesheet" href="./styles/add-quality.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <div class="title-bar">
+        <div class="nav-links">
+            <a href="index.html" class="back-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width: 16px; height: 16px; fill: white;">
+                    <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/>
+                </svg>
+            </a>
+        </div>
+        <h1 class="window-title">Manage Qualities</h1>
+    </div>
+
+    <div class="container">
+        <h2>Add/Edit Quality</h2>
+        <form id="qualityForm">
+            <input type="hidden" id="editIndex" value="-1">
+            
+            <div class="form-row">
+                <div class="form-column">
+                    <label for="qualityName">Quality*</label>
+                    <input type="text" id="qualityName" name="qualityName" required placeholder="e.g., 60*60/92*88 - Super Semi">
+                </div>
+                <div class="form-column">
+                    <label for="hsnCode">HSN Code*</label>
+                    <input type="text" id="hsnCode" name="hsnCode" required placeholder="e.g., 520811">
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit" id="saveBtn">Save Quality</button>
+                <button type="button" id="clearBtn">Clear Form</button>
+            </div>
+        </form>
+        
+        <h2>Quality List</h2>
+        <table id="qualityTable">
+            <thead>
+                <tr>
+                    <th>Quality</th>
+                    <th>HSN Code</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Quality list will be dynamically populated here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Deletion</h3>
+            <p id="confirmationMessage"></p>
+            <div class="modal-buttons">
+                <button id="cancelDeleteBtn" class="cancel-btn">Cancel</button>
+                <button id="confirmDeleteBtn" class="delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./scripts/add-quality.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "qasim-fabrics",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Challan and billing system",
+  "build": {
+    "appId": "com.qasimfabrics.challan",
+    "productName": "Qasim Fabrics Challan System",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "qasim-fabrics-logo.ico"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!node_modules/*.d.ts",
+      "!node_modules/.bin",
+      "!dist",
+      "!build"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^35.1.2",
+    "electron-builder": "^24.9.1"
+  }
+}

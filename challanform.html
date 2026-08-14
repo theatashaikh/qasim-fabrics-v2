@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challan Form</title>
+    <link rel="stylesheet" href="./styles/challanform.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <div class="title-bar">
+        <div class="nav-links">
+            <a href="index.html" class="back-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width: 16px; height: 16px; fill: white;">
+                    <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/>
+                </svg>
+            </a>
+        </div>
+        <h1 class="window-title">Challan Form</h1>
+        <div style="margin-left: auto;">
+            <button type="button" id="clearForm" class="header-btn">Clear Form</button>
+        </div>
+    </div>
+
+    <form id="challanForm">
+        <!-- Buyer Information -->
+        <h2>Buyer Information</h2>
+        <div class="form-row">
+            <div class="form-column">
+                <label for="buyerName">Buyer Name</label>
+                <select id="buyerName" name="buyerName" required>
+                    <option value="">Select Buyer</option>
+                </select>
+            </div>
+            <div class="form-column">
+                <label for="buyerGST">Buyer GST Number</label>
+                <input type="text" id="buyerGST" name="buyerGST" readonly required>
+            </div>
+        </div>
+
+        <label for="buyerAddress">Buyer Address</label>
+        <textarea id="buyerAddress" name="buyerAddress" rows="3" readonly required></textarea>
+
+        <!-- Challan Details -->
+        <h2>Challan Details</h2>
+        <div class="form-row form-row-three">
+            <div class="form-column">
+                <label for="challanNo">Challan Number</label>
+                <input type="number" id="challanNo" name="challanNo" required>
+            </div>
+            <div class="form-column">
+                <label for="challanDate">Date</label>
+                <input type="date" id="challanDate" name="challanDate" required>
+            </div>
+            <div class="form-column">
+                <label for="foldSize">Fold Size</label>
+                <select id="foldSize" name="foldSize" required>
+                    <option value="98">98"</option>
+                    <option value="100">100"</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Goods Details -->
+        <h2>Goods Details</h2>
+        <label for="quality">Quality</label>
+        <select id="quality" name="quality" required>
+            <option value="60*60/92*88 - Super Semi">60*60/92*88 - Super Semi</option>
+        </select>
+
+        <!-- Meters Sheet -->
+        <h2>Meters Sheet</h2>
+        <div class="table-wrapper">
+            <table id="metersTable">
+                <thead>
+                    <tr>
+                        <th>Meters</th>
+                        <th>Meters</th>
+                        <th>Meters</th>
+                        <th>Meters</th>
+                        <th>Meters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Fixed 12 rows with 5 columns instead of 9 -->
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="number" name="meter1[]" step="0.01"></td>
+                        <td><input type="number" name="meter2[]" step="0.01"></td>
+                        <td><input type="number" name="meter3[]" step="0.01"></td>
+                        <td><input type="number" name="meter4[]" step="0.01"></td>
+                        <td><input type="number" name="meter5[]" step="0.01"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Auto-calculated fields moved below the meter sheet in a row -->
+        <div class="form-row">
+            <div class="form-column">
+                <label for="pcs">Number of Pieces (Pcs)</label>
+                <input type="number" id="pcs" name="pcs" readonly>
+            </div>
+            <div class="form-column">
+                <label for="meters">Total Meters</label>
+                <input type="number" id="meters" name="meters" step="0.01" readonly>
+            </div>
+        </div>
+
+        <!-- Delivery Partner -->
+        <h2>Delivery Partner</h2>
+        <label for="deliveryPartner">Select Delivery Partner</label>
+        <select id="deliveryPartner" name="deliveryPartner" required>
+            <option value="">Select Delivery Partner</option>
+        </select>
+
+        <!-- Submit Button -->
+        <div style="display: flex; justify-content: flex-end;">
+            <button type="submit">Generate Challan</button>
+        </div>
+    </form>
+    
+    <!-- Custom Modal Dialog -->
+    <div id="customModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Confirmation</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">Are you sure you want to clear all form fields?</p>
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <!-- Dynamic buttons will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="./scripts/challanform.js"></script>
+</body>
+</html>

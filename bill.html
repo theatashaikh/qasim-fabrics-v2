@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill</title>
+    <!-- Add html2pdf library -->
+    <script defer src="libs/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="./styles/bill.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <div class="title-bar">
+        <div class="nav-links">
+            <a href="billform.html" class="back-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width: 16px; height: 16px; fill: white;">
+                    <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/>
+                </svg>
+            </a>
+        </div>
+        <h1 class="window-title">Bill Form</h1>
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+            <div id="downloadPDF">
+            <img src="download-solid.svg" style="width: 18px; height: 18px; filter: invert(1);" alt="Download PDF">
+            </div>
+            <div id="printBill" onclick="printBill()">
+            <img src="print-solid.svg" style="width: 18px; height: 18px; filter: invert(1);" alt="Print Bill">
+            </div>
+            <div id="shareBill" onclick="shareBill()">
+            <img src="share-solid.svg" style="width: 18px; height: 18px; filter: invert(1);" alt="Share Bill">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <table border="1">
+            <tbody>
+                <tr>
+                    <td colspan="9" style="color: #000; text-align: center; font-weight: bold; border:0;margin-bottom: 10px;padding:14px"><h4>TAX INVOICE</h4></td>
+                </tr>
+                <tr>
+                    <td colspan="9" style="color: #000; text-align: center; font-weight: bold; border:0;"><h1>QASIM FABRICS</h1></td>
+                </tr>
+                <tr>
+                    <td colspan="9" style="text-align: center; color: #000; font-weight: bold; border: 0;">MFG. OF: SILK & ART SILK, COTTON FABRICS</td>
+                </tr>
+                <tr>
+                    <td colspan="9" style="text-align: center; border: 0;">1528, Peerani Pada, Shanti Nagar Road, Bhiwandi - 421302, Dist (Thane) Maharashtra</td>
+                </tr>
+                <tr>
+                    <td colspan="9" style="text-align: center; border: 0;"><b>MOB.: 9766522242</b> -- <b>9022222140</b></td>
+                </tr>
+                <tr>
+                    <td colspan="9" style="text-align: center; border: 0;"><b>EMAIL: qasimfabrics01@gmail.com</b></td>
+                </tr>
+                <tr>
+                    <td colspan="9" style="text-align: center; border: 0;"><b>GST NO.: 27ATFPS7870L1ZU</b></td>
+                </tr>
+            
+                <tr>
+                    <td colspan="4" style="border-bottom: 0; border-right: 0; border-left: 0;"><b>Invoice No. </b><span id="invoice-no"></span></td>
+                    <td colspan="5" style="border-bottom: 0; border-right: 0;"><b>Broker: </b><span id="broker"></span></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="border-bottom: 0; border-top: 0;  border-right: 0; border-left:0"><b>Invoice Date: </b><span id="invoice-date"></span></td>
+                    <td colspan="5" style="border-bottom: 0; border-top: 0;  border-right: 0;"><b>Transport: </b><span id="transport"></span></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="border-bottom: 0; border-top: 0;  border-right: 0; border-left:0"><b>E-way bill no.: </b><span id="eway-bill-no"></span></td>
+                    <td colspan="5" style="border-bottom: 0; border-top: 0;  border-right: 0;"><b>Date of Supply: </b><span id="supply-date"></span></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="border-bottom: 0; border-top: 0; border-right: 0; border-left:0"><b>State Name: </b><span id="state-name"></span></td>
+                    <td colspan="2" style="border-bottom: 0; border-top: 0; border-left: 0;  border-right: 0;"><b>State Code: </b><span id="state-code"></span></td>
+                    <td colspan="5" style="border-bottom: 0; border-top: 0; border-right: 0"><b>Place of Supply: </b><span id="supply-place"></span></td>
+                </tr>
+                <!-- <tr>
+                    <td colspan="9" style="color: transparent;">invisible text</td>
+                </tr> -->
+                <tr>
+                    <td colspan="4" style="text-align: center; border-bottom: 0; border-right: 0; border-left:0"><b>Bill to Party</b></td>
+                    <td colspan="5" style="text-align: center; border-bottom: 0; border-right: 0"><b>Ship to Party</b></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="border-bottom: 0; border-top: 0; border-right: 0; border-left:0"><b>Name: <span id="bill-to-name"></span></b></td>
+                    <td colspan="5" style="border-bottom: 0; border-top: 0; border-right: 0"><b>Name: <span id="ship-to-name"></span></b></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="border-bottom: 0; border-top: 0; border-right: 0; border-left:0"><b>Address: </b><span id="bill-to-address"></span></td>
+                    <td colspan="5" style="border-bottom: 0; border-top: 0; border-right: 0"><b>Address: </b><span id="ship-to-address"></span></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="border-top: 0; border-right: 0; border-left:0"><b>GSTIN.</b> <span id="bill-to-gstin"></span></td>
+                    <td style="border-top: 0; border-right: 0; border-left: 0;"><b>State: </b><span id="bill-to-state"></span></td>
+                    <td style="border-top: 0; border-left: 0; border-right: 0"><b>Code: </b><span id="bill-to-code"></span></td>
+                    <td colspan="2" style="border-top: 0; border-right: 0;"><b>GSTIN.</b> <span id="ship-to-gstin"></span></td>
+                    <td style="border-top: 0; border-right: 0; border-left: 0;" colspan="2"><b>State: </b><span id="ship-to-state"></span></td>
+                    <td style="border-top: 0; border-left: 0; border-right: 0"><b>Code: </b><span id="ship-to-code"></span></td>
+                </tr>
+                <!-- <tr>
+                    <td colspan="9"></td>
+                </tr> -->
+                <!-- Bill -->
+                <tr class="header-row">
+                    <td style="border-left: 0;border-right: 2; border-top: 0;" colspan="3"><b>Product Description</b></td>
+                    <td style="border-left: 0; border-right: 2; border-top: 0;" colspan="1"><b>HSN Code</b></td>
+                    <td style="border-left: 0; border-right: 2; border-top: 0;" colspan="1"><b>Quantity</b></td>
+                    <td style="border-left: 0; border-right: 2; border-top: 0;" colspan="1"><b>Meters</b></td>
+                    <td style="border-left: 0; border-right: 2; border-top: 0;" colspan="1"><b>Rate</b></td>
+                    <td style="border-left: 0; border-right: 2; border-top: 0;" colspan="1" style="width: 70px;"><b>Discount/<br/>Vatao</b></td>
+                    <td style="border-left: 0; border-top:0; border-right: 0;" colspan="1" style="width: 120px; text-align: right;"><b>Taxable Values</b></td>
+                </tr>
+                <!-- Products will be inserted here dynamically -->
+                <tbody id="products-table">
+                </tbody>
+
+                <!-- <tr class="header-row">
+                    <td style="border-bottom: 0; color:transparent;border-left: 0;border-right: 2; border-top: 0; border-color:#000;" colspan="3"><b>Product Description</b></td>
+                    <td style="border-bottom: 0; color:transparent;border-left: 0; border-right: 2; border-top: 0; border-color:#000;" colspan="1"><b>HSN Code</b></td>
+                    <td style="border-bottom: 0; color:transparent;border-left: 0; border-right: 2; border-top: 0; border-color:#000;" colspan="1"><b>Quantity</b></td>
+                    <td style="border-bottom: 0; color:transparent;border-left: 0; border-right: 2; border-top: 0; border-color:#000;" colspan="1"><b>Meters</b></td>
+                    <td style="border-bottom: 0; color:transparent;border-left: 0; border-right: 2; border-top: 0; border-color:#000;" colspan="1"><b>Rate</b></td>
+                    <td style="border-bottom: 0; color:transparent;border-left: 0; border-right: 2; border-top: 0; border-color:#000;" colspan="1" style="width: 70px;"><b>Discount/<br/>Vatao</b></td>
+                    <td style="border-bottom: 0; color:transparent;border-left: 0; border-top:0; border-right: 0; border-color:#000;" colspan="1" style="width: 120px; text-align: right;"><b>Taxable Values</b></td>
+                </tr> -->
+                <tr class="header-row">
+                    <td style="border-bottom: 2px solid #000; color:transparent;border-left: 0;border-right: 2; border-top: 0; border-color: #000;" colspan="3"><b>Product Description</b></td>
+                    <td style="border-bottom: 2px solid #000; color:transparent;border-left: 0; border-right: 2; border-top: 0; border-color: #000;" colspan="1"><b>HSN Code</b></td>
+                    <td style="border-bottom: 2px solid #000; color:transparent;border-left: 0; border-right: 2; border-top: 0; border-color: #000;" colspan="1"><b>Quantity</b></td>
+                    <td style="border-bottom: 2px solid #000; color:transparent;border-left: 0; border-right: 2; border-top: 0; border-color: #000;" colspan="1"><b>Meters</b></td>
+                    <td style="border-bottom: 2px solid #000; color:transparent;border-left: 0; border-right: 2; border-top: 0; border-color: #000;" colspan="1"><b>Rate</b></td>
+                    <td style="border-bottom: 2px solid #000; color:transparent;border-left: 0; border-right: 2; border-top: 0; border-color: #000;" colspan="1" style="width: 70px;"><b>Discount/<br/>Vatao</b></td>
+                    <td style="border-bottom: 2px solid #000; color:transparent;border-left: 0; border-top:0; border-right: 0;" colspan="1" style="width: 120px; text-align: right;"><b>Taxable Values</b></td>
+                </tr>
+
+                
+                
+                <tr>
+                    <td colspan="6" style="vertical-align: top; text-align: left;border:0">
+                        <b>Bank Details:</b>
+                        <br>
+                        <div id="baroda-bank" style="display: none;">
+                            <br><b>Bank Name:</b> Bank of Baroda
+                            <br><b>Branch Name:</b> Bhiwandi Branch
+                            <br><b>Account No:</b> 76230200003102
+                            <br><b>IFSC Code:</b> BARB0VJBHIW
+                        </div>
+                        <div id="bharat-bank" style="display: none;">
+                            <br><b>Bank Name:</b> Bharat Co-operative Bank
+                            <br><b>Branch Name:</b> Bhiwandi Branch
+                            <br><b>Account No:</b> 002612100073574
+                            <br><b>IFSC Code:</b> BCBM0000027
+                        </div>
+                    </td>
+                    <td colspan="3" style="vertical-align: top; text-align: left; border: 0; padding-left: 0;">
+                        <table style="width: 100%; border-collapse: collapse; margin: 0; padding: 0;">
+                            <tr>
+                                <td style="border: 2px solid #000; padding: 4px; text-align: right;"><b>Total Amount</b></td>
+                                <td id="taxable-amount" style="border: 2px solid #000; padding: 4px; text-align: right; border-left: 0;">₹ 63,275.00</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 2px solid #000; padding: 4px; text-align: right; border-top: 0;"><b>Add CGST 2.50%</b></td>
+                                <td id="cgst-value" style="border: 2px solid #000; padding: 4px; text-align: right; border-left: 0; border-top: 0;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 2px solid #000; padding: 4px; text-align: right; border-top: 0;"><b>Add SGST 2.50%</b></td>
+                                <td id="sgst-value" style="border: 2px solid #000; padding: 4px; text-align: right; border-left: 0; border-top: 0;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 2px solid #000; padding: 4px; text-align: right; border-top: 0;"><b>Total IGST 5.00%</b></td>
+                                <td id="igst-value" style="border: 2px solid #000; padding: 4px; text-align: right; border-left: 0; border-top: 0;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 2px solid #000; padding: 4px; text-align: right; border-top: 0;"><b>Round Off</b></td>
+                                <td id="round-off-value" style="border: 2px solid #000; padding: 4px; text-align: right; border-left: 0; border-top: 0;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 2px solid #000; padding: 4px; text-align: right; border-top: 0;"><b>Bill Amount</b></td>
+                                <td id="bill-amount" style="border: 2px solid #000; padding: 4px; text-align: right; border-left: 0; border-top: 0; font-weight: bold;"></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="7" style="vertical-align: top; text-align: left; border: 0;">
+                        <br><b>RS. </b> <span id="amount-in-words"></span>
+                    </td>
+                    <td colspan="2" style="vertical-align: top; text-align: left; border: 0;">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="9" style="text-align: left; border: 1; border-left: 0; border-right: 0; font-weight: bold;">
+                        <small>Certified that the particulars given above are true and correct<br>
+                        GST Payable on Reverse Charge: N/A</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="margin-top: 0; padding-top: 0 ;text-align: left; border: 0; font-size: small;">
+                        <b>Terms and Conditions:</b><br> 
+                        <small>
+                            Declaration: I/We hereby certify that my/our registration certificate under the Goods & Service Tax Act, Act 2017 is in force on the date on which the sale of goods specified in this Tax invoice is made by me/us and that the transaction of sale covered by this Tax invoice has been effected by me/us and it shall be accounted for the turnover of sales while filling of returns and the due tax if any payable on the sale has been paid shall be paid.
+                        </small>
+                    </td>
+                    <td colspan="3" style="text-align: right; border: 0;">
+                        <b>For, Qasim Fabrics</b><br>
+                        <img src="qasim-fabrics-signature.png" alt="Digital Signature" style="width: 100px; height: auto;"><br>
+                        <b>Prop/Auth Sign.</b>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script src="./scripts/bill.js"></script>
+</body>
+</html>

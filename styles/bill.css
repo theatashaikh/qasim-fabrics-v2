@@ -1,0 +1,171 @@
+*, *:before, *:after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body {
+    font-size: 16px; /* Reduced base font size */
+    color: #000000;
+}
+table {
+    border-collapse: collapse;
+    font-family: sans-serif;
+    margin-right: 10px;
+    margin-left: 6px;
+    border-color: #000000;
+    border-width: 2px;
+}
+
+/* Navigation Bar */
+.title-bar {
+    background: linear-gradient(to right, #333333, #000000);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+}
+.window-title {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+    margin-left: 20px;
+    font-family: sans-serif;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+.back-button {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+table td {
+    height: 20px; /* Reduced height */
+    vertical-align: middle;
+    padding: 2px 6px; /* Reduced padding */
+    font-size: 12px; /* Reduced font size */
+    border-color: #000000;
+    border-width: 2px;
+}
+
+h2 {
+    font-size: 18px; /* Smaller heading */
+}
+
+@media print {
+    @page {
+        size: A4;
+    }
+    body {
+        font-size: 12px; /* Even smaller for printing */
+    }
+    table {
+        width: 100%;
+        max-width: 100%;
+        border-collapse: collapse;
+    }
+    table td {
+        font-size: 10px; /* Smaller text for printing */
+        padding: 0px 4px; /* Minimal padding */
+    }
+    .no-print {
+        display: none;
+    }
+    .title-bar {
+        display: none; /* Hide nav bar when printing */
+    }
+    .window-title {
+        display: none; /* Hide title when printing */
+    }
+    .back-button {
+        display: none; /* Hide back button when printing */
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 780px; /* Slightly reduced width */
+    margin: 0 auto;
+    padding: 5px; /* Reduced padding */
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+    }
+}
+
+/* Additional size optimizations */
+.header-row td {
+    padding: 1px 4px; /* Minimal padding for header row */
+}
+
+#products-table td {
+    padding: 1px 4px; /* Minimal padding for products */
+}
+
+/* Product table column width adjustments */
+.header-row td:nth-child(1) {
+    width: 30%; /* Product Description (spans 3 columns) */
+}
+
+.header-row td:nth-child(2) {
+    width: 10%; /* HSN Code */
+}
+
+.header-row td:nth-child(3) {
+    width: 8%; /* Quantity - increased width */
+}
+
+.header-row td:nth-child(4) {
+    width: 10%; /* Meters */
+}
+
+.header-row td:nth-child(5) {
+    width: 10%; /* Rate */
+}
+
+.header-row td:nth-child(6) {
+    width: 12%; /* Discount/Vatao */
+}
+
+.header-row td:nth-child(7) {
+    width: 15%; /* Taxable Values */
+}
+
+/* Ensure product table rows follow the same width pattern */
+#products-table tr td:nth-child(1) {
+    width: 30%;
+}
+
+#products-table tr td:nth-child(2) {
+    width: 10%;
+}
+
+#products-table tr td:nth-child(3) {
+    width: 8%;
+}
+
+#products-table tr td:nth-child(4) {
+    width: 10%;
+}
+
+#products-table tr td:nth-child(5) {
+    width: 10%;
+}
+
+#products-table tr td:nth-child(6) {
+    width: 12%;
+}
+
+#products-table tr td:nth-child(7) {
+    width: 15%;
+}
+
+small {
+    font-size: 9px; /* Smaller text for terms/conditions */
+}

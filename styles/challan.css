@@ -1,0 +1,116 @@
+*, *::before, *::after{
+    font-family: sans-serif, "poppins";
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* General Styles */
+body {
+    font-size: 18px; /* Reduce the base font size */
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation Bar */
+.title-bar {
+    background: linear-gradient(to right, #333333, #000000);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+}
+.window-title {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+    margin-left: 20px;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+.back-button {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+/* Table Styles */
+table {
+    width: 100%; /* Set an explicit width for the table */
+    border-collapse: collapse; /* Remove extra spacing between cells */
+    font-size: 15px; /* Reduce table font size */
+    table-layout: fixed; /* Use fixed table layout for consistent column widths */
+}
+
+table td, table th {
+    padding: 2px; /* Reduce padding inside cells */
+    margin: 0; /* Remove margin inside cells */
+    text-align: center;
+    border: 1px solid black;
+    overflow: hidden; /* Prevent content from expanding column width */
+}
+
+/* Make inputs exactly fit the table cell width */
+table td input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2px;
+    margin: 0;
+}
+
+/* Print-Specific Styles */
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+        font-size: 18px; /* Further reduce font size for printing */
+        transform: scale(1);
+        transform-origin: top;
+    }
+
+    table {
+        font-size: 15px; /* Reduce table font size for printing */
+        width: 100%; /* Ensure full width in print */
+    }
+
+    button {
+        display: none; /* Hide the download button when printing */
+    }
+}
+
+table{
+    border: 2px solid black;
+    width: 100%; /* Set explicit width */
+    max-width: 690px; /* Set a max width for better appearance */
+    margin: 0 auto; /* Center the table */
+}
+
+@media print {
+    button {
+        display: none; /* Hide the download button when printing */
+    }
+    /* Add any other print-specific styles here */
+    body {
+        transform: scale(1); 
+        transform-origin: top; 
+        margin: 0;
+        padding: 0;
+    }
+
+    .no-print {
+        display: none;
+    }
+    .title-bar {
+        display: none; /* Hide nav bar when printing */
+    }
+    .window-title {
+        display: none; /* Hide title when printing */
+    }
+    .back-button {
+        display: none; /* Hide back button when printing */
+    }
+}

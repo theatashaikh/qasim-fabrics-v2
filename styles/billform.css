@@ -1,0 +1,284 @@
+*, *:before, *:after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation Bar */
+.title-bar {
+    background: linear-gradient(to right, #333333, #000000);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+}
+
+.window-title {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+    margin-left: 20px;
+    color: #ffffff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.back-button {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+
+.container {
+    max-width: 1200px; /* Increased from 1000px */
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.form-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.form-section h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    flex: 1 0 200px;
+    margin-right: 15px;
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.form-group textarea {
+    height: 80px;
+}
+
+.product-row {
+    display: flex;
+    flex-wrap: nowrap; /* Prevent wrapping to next line */
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    align-items: flex-end;
+}
+
+.product-row .form-group {
+    flex: 1 0 80px; /* Reduced size to accommodate more fields */
+    margin-right: 8px;
+}
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+    padding-bottom: 8px; /* Add padding to align with inputs */
+}
+
+.product-buttons {
+    margin-top: 10px;
+    text-align: right;
+}
+
+.buttons {
+    text-align: center;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #333333;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #444444;
+}
+
+.btn-add {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-add:hover {
+    background-color: #0b7dda;
+}
+
+.btn-remove {
+    background-color: transparent;
+    color: #f44336;
+    border: none;
+    width: 30px;  /* Increased from 24px */
+    height: 30px; /* Increased from 24px */
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px; /* Increased from 12px */
+    padding: 0; /* Ensure no internal padding affects shape */
+    line-height: 1; /* Helps with vertical centering */
+    margin-top: 6px; /* Align with form inputs */
+}
+
+.btn-remove:hover {
+    background-color: #d32f2f;
+    color: #ffffff; /* Slight grow effect on hover */
+}
+
+.form-group.active-tax label {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.form-group:not(.active-tax) {
+    opacity: 0.7;
+}
+
+.form-group:not(.active-tax) input {
+    background-color: #f5f5f5;
+}
+
+.checkbox-container {
+    margin-bottom: 15px;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin-right: 8px;
+    width: auto;
+}
+
+.checkbox-label:hover {
+    color: #4CAF50;
+}
+
+/* Custom Alert Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    max-width: 90%;
+}
+
+.modal h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.ok-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.ok-btn:hover {
+    background-color: #45a049;
+}
+
+/* Add this at the end of your file */
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+    margin-right: 8px;
+    width: auto;
+}
+
+.radio-label:hover {
+    color: #4CAF50;
+}

@@ -1,0 +1,280 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+/* Navigation Bar */
+.title-bar {
+    background: linear-gradient(to right, #333333, #000000);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.window-title {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+    margin-left: 20px;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+.back-button {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+header{
+    max-width: 1200px;
+    margin: 0 auto;
+    border-bottom: 1px solid #ccc;
+}
+form {
+    max-width: 900px; /* Increased to better accommodate the table */
+    margin: auto;
+    padding: 20px;
+}
+label {
+    display: block;
+    margin: 10px 0 5px;
+}
+input, textarea, select, button {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: none;
+}
+/* Row layout for multiple fields */
+.form-row {
+    display: flex;
+    gap: 20px; /* Space between columns */
+    margin-bottom: 10px;
+}
+.form-column {
+    flex: 1; /* Each column takes equal space */
+}
+.form-column label {
+    margin-top: 0;
+}
+/* Three column layout */
+.form-row-three .form-column {
+    flex: 1;
+}
+.table-wrapper {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    overflow-x: visible; /* Changed from auto to visible to prevent scrolling */
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* Added fixed layout */
+}
+table th, table td {
+    border: 1px solid #ccc;
+    text-align: center;
+    padding: 8px;
+    white-space: nowrap;
+    width: 20%; /* Changed from 11% to 20% (100% ÷ 5 columns) */
+}
+table td input {
+    width: 70px; /* Fixed width for inputs instead of percentage */
+    box-sizing: border-box;
+    padding: 6px;
+}
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #45a049;
+}
+/* Primary Button (Generate Challan) */
+button[type="submit"] {
+    background-color: #333; /* Dark background */
+    color: #fff; /* White text */
+    border: none;
+    cursor: pointer;
+}
+button[type="submit"]:hover {
+    background-color: #555; /* Slightly lighter on hover */
+}
+
+/* Secondary Button (Add Row) */
+#addRow {
+    background-color: #f0f0f0; /* Light grey background */
+    color: #333; /* Dark text */
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+#addRow:hover {
+    background-color: #e0e0e0; /* Slightly darker grey on hover */
+}
+
+/* Remove Button */
+.removeRow {
+    background-color: #f0f0f0; /* Light grey background */
+    color: red; /* Red text */
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.removeRow:hover {
+    background-color: #ffe0e0; /* Light red background on hover */
+}
+
+/* Clear Form Button */
+.clear-button {
+    background-color: #f0f0f0;
+    color: #333;
+    border: 1px solid #ccc;
+    width: auto;
+    padding: 8px 15px;
+}
+
+.clear-button:hover {
+    background-color: #e0e0e0;
+}
+
+/* Make buttons have fixed width */
+button[type="submit"], .clear-button {
+    width: auto;
+    min-width: 120px;
+}
+
+/* Modal Dialog */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.2s;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 0;
+    border: 1px solid #888;
+    border-radius: 5px;
+    width: 400px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    padding: 12px 16px;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #e5e5e5;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.close-modal {
+    color: #aaa;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: black;
+}
+
+.modal-body {
+    padding: 16px;
+    color: #333;
+}
+
+.modal-footer {
+    padding: 12px 16px;
+    background-color: #f8f8f8;
+    border-top: 1px solid #e5e5e5;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.modal-footer button {
+    background-color: #333;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    width: auto;
+    min-width: 60px;
+    cursor: pointer;
+}
+
+.modal-footer button:hover {
+    background-color: #555;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0}
+    to {opacity: 1}
+}
+
+/* Header button (Clear Form) */
+.header-btn {
+    background-color: #444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+    min-width: 100px;
+    transition: background-color 0.2s;
+}
+
+.header-btn:hover {
+    background-color: #666;
+}
+
+/* Modal confirmation/cancel buttons */
+.modal-confirm-btn {
+    background-color: #4CAF50 !important;
+    color: white !important;
+    margin-left: 10px;
+}
+
+.modal-cancel-btn {
+    background-color: #f0f0f0 !important;
+    color: #333 !important;
+    border: 1px solid #ccc;
+}
+
+.modal-confirm-btn:hover {
+    background-color: #45a049 !important;
+}
+
+.modal-cancel-btn:hover {
+    background-color: #e0e0e0 !important;
+}

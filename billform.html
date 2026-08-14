@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Form</title>
+    <link rel="stylesheet" href="./styles/billform.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <div class="title-bar">
+        <div class="nav-links">
+            <a href="index.html" class="back-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width: 16px; height: 16px; fill: white;">
+                    <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/>
+                </svg></svg> 
+            </a>
+        </div>
+        <h1 class="window-title">Bill Form</h1>
+    </div>
+    
+    <div class="container">
+        <form id="billForm">
+            <div class="form-section">
+                <h3>Invoice Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="invoiceNo">Invoice No.</label>
+                        <input type="number" id="invoiceNo" name="invoiceNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="broker">Broker</label>
+                        <input type="text" id="broker" name="broker">
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceDate">Invoice Date</label>
+                        <input type="date" id="invoiceDate" name="invoiceDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transport">Transport</label>
+                        <input type="text" id="transport" name="transport">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ewayBillNo">E-way bill no.</label>
+                        <input type="text" id="ewayBillNo" name="ewayBillNo">
+                    </div>
+                    <div class="form-group">
+                        <label for="supplyDate">Date of Supply</label>
+                        <input type="date" id="supplyDate" name="supplyDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stateName">State Name</label>
+                        <select id="stateName" name="stateName" required>
+                            <option value="">Select State</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Punjab">Punjab</option>
+                            <!-- Add more states as needed -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="stateCode">State Code</label>
+                        <input type="number" id="stateCode" name="stateCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="placeOfSupply">Place of Supply</label>
+                        <input type="text" id="placeOfSupply" name="placeOfSupply" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Bill to Party</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="billToName">Party Name</label>
+                        <select id="billToName" name="billToName" required>
+                            <option value="">Select Party</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="billToGstin">GSTIN</label>
+                        <input type="text" id="billToGstin" name="billToGstin" readonly required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="billToAddress">Address</label>
+                        <textarea id="billToAddress" name="billToAddress" readonly required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="billToState">State</label>
+                        <select id="billToState" name="billToState" readonly required>
+                            <option value="">Select State</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Punjab">Punjab</option>
+                            <!-- Add more states as needed -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="billToCode">Code</label>
+                        <input type="number" id="billToCode" name="billToCode" readonly required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Ship to Party</h3>
+                <div class="checkbox-container">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="sameAsBillTo"> Same as Bill to Party
+                    </label>
+                </div>
+                <div id="shipToDetails">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="shipToName">Party Name</label>
+                            <input type="text" id="shipToName" name="shipToName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipToGstin">GSTIN</label>
+                            <input type="text" id="shipToGstin" name="shipToGstin" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 2;">
+                            <label for="shipToAddress">Address</label>
+                            <textarea id="shipToAddress" name="shipToAddress" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipToState">State</label>
+                            <select id="shipToState" name="shipToState" required>
+                                <option value="">Select State</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                                <option value="Punjab">Punjab</option>
+                                <!-- Add more states as needed -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipToCode">Code</label>
+                            <input type="number" id="shipToCode" name="shipToCode" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Products</h3>
+                <div id="productsContainer">
+                    <div class="product-row" data-index="0">
+                        <div class="form-group">
+                            <label for="product0">Product</label>
+                            <select id="product0" name="product[0][product]" required>
+                                <option value="60*60/92*88-Super Semi">60*60/92*88-Super Semi</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="miniDesc0">Mini Description</label>
+                            <input type="text" id="miniDesc0" name="product[0][miniDesc]" placeholder="(less 2% meters)">
+                        </div>
+                        <div class="form-group">
+                            <label for="hsn0">HSN Code</label>
+                            <input value="520811" type="text" id="hsn0" name="product[0][hsn]" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity0">Quantity</label>
+                            <input type="number" id="quantity0" name="product[0][quantity]" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="meters0">Meters</label>
+                            <input type="number" id="meters0" name="product[0][meters]" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rate0">Rate</label>
+                            <input type="number" id="rate0" name="product[0][rate]" step="0.01" required onchange="calculateTaxableAmount(0)">
+                        </div>
+                        <div class="form-group">
+                            <label for="discount0">Discount %</label>
+                            <input type="number" id="discount0" name="product[0][discount]" step="0.01" value="6" required onchange="calculateTaxableAmount(0)">
+                        </div>
+                        <div class="form-group">
+                            <label for="taxable0">Taxable Amount</label>
+                            <input type="number" id="taxable0" name="product[0][taxable]" step="0.01" readonly>
+                        </div>
+                        <div class="product-actions">
+                            <button type="button" class="btn-remove" onclick="removeProductRow(this)">✕</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-buttons">
+                    <button type="button" class="btn-add" onclick="addProductRow()">+ Add Product</button>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Tax Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taxType">Tax Type</label>
+                        <select id="taxType" name="taxType" required>
+                            <option value="cgst_sgst">CGST + SGST</option>
+                            <option value="igst">IGST</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="cgstRateGroup">
+                        <label for="cgstRate">CGST Rate %</label>
+                        <input type="number" id="cgstRate" name="cgstRate" step="0.01" value="2.5">
+                    </div>
+                    <div class="form-group" id="sgstRateGroup">
+                        <label for="sgstRate">SGST Rate %</label>
+                        <input type="number" id="sgstRate" name="sgstRate" step="0.01" value="2.5">
+                    </div>
+                    <div class="form-group" id="igstRateGroup">
+                        <label for="igstRate">IGST Rate %</label>
+                        <input type="number" id="igstRate" name="igstRate" step="0.01" value="5.0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="amountInWords">Total Amount in Words</label>
+                        <input type="text" id="amountInWords" name="amountInWords" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Bank Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Select Bank to Display</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="selectedBank" value="baroda" checked> Bank of Baroda
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="selectedBank" value="bharat"> Bharat Co-operative Bank
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="selectedBank" value="both"> Both Banks
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button type="submit">Generate Bill</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div id="alertModal" class="modal">
+        <div class="modal-content">
+            <h3>Notice</h3>
+            <p id="alertMessage"></p>
+            <div class="modal-buttons">
+                <button id="alertOkBtn" class="ok-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./scripts/billform.js"></script>
+</body>
+</html>
